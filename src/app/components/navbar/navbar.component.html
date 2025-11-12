@@ -1,0 +1,60 @@
+<nav class="navbar" #navbar>
+  <div class="nav-container">
+    <div class="logo" (click)="scrollToSection('inicio')" role="button" tabindex="0" (keydown.enter)="scrollToSection('inicio')">
+      <span class="logo-icon" aria-hidden="true">🍕</span>
+      <span class="logo-text">Abancay<span class="logo-accent">Orgánico</span></span>
+    </div>
+    <div class="mobile-menu-overlay" 
+         [class.active]="mobileMenuOpen" 
+         (click)="closeMobileMenu()"
+         aria-hidden="true"></div>
+    <ul class="nav-menu" [class.active]="mobileMenuOpen" role="menubar">
+      <li role="none">
+        <a href="#inicio" 
+           class="nav-link" 
+           role="menuitem"
+           (click)="scrollToSection('inicio'); $event.preventDefault()"
+           (keydown.enter)="scrollToSection('inicio'); $event.preventDefault()">
+          Inicio
+        </a>
+      </li>
+      <li role="none">
+        <a href="#nosotros" 
+           class="nav-link" 
+           role="menuitem"
+           (click)="scrollToSection('nosotros'); $event.preventDefault()"
+           (keydown.enter)="scrollToSection('nosotros'); $event.preventDefault()">
+          Nosotros
+        </a>
+      </li>
+      <li role="none">
+        <a href="#menu" 
+           class="nav-link" 
+           role="menuitem"
+           (click)="scrollToSection('menu'); $event.preventDefault()"
+           (keydown.enter)="scrollToSection('menu'); $event.preventDefault()">
+          Menú
+        </a>
+      </li>
+      <li role="none">
+        <a href="#contacto" 
+           class="nav-link" 
+           role="menuitem"
+           (click)="scrollToSection('contacto'); $event.preventDefault()"
+           (keydown.enter)="scrollToSection('contacto'); $event.preventDefault()">
+          Contacto
+        </a>
+      </li>
+    </ul>
+    <button class="mobile-menu-toggle" 
+            [class.active]="mobileMenuOpen"
+            (click)="toggleMobileMenu()" 
+            [attr.aria-expanded]="mobileMenuOpen"
+            aria-label="Toggle navigation menu"
+            aria-controls="nav-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
