@@ -1,0 +1,33 @@
+<section id="menu" class="menu">
+  <div class="container">
+    <div class="section-header scroll-fade">
+      <h2 class="section-title">🍕 Nuestras Pizzas Artesanales</h2>
+      <div class="title-underline"></div>
+      <p class="section-subtitle">El sabor auténtico de la masa madre y productos orgánicos de Abancay.</p>
+    </div>
+    <div class="menu-grid">
+      @for (item of menuItems; track item.name) {
+        <div class="menu-card scroll-fade-up" [style.animation-delay]="item.delay">
+          <div class="card-image-wrapper">
+            <div class="card-image">
+              <svg class="pizza-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" fill="#E8FCE8" stroke="#6BCB6B" stroke-width="2"/>
+                <circle cx="35" cy="40" r="4" fill="#6BCB6B"/>
+                <circle cx="50" cy="35" r="3" fill="#6BCB6B"/>
+                <circle cx="65" cy="45" r="3.5" fill="#6BCB6B"/>
+                <circle cx="40" cy="60" r="3" fill="#6BCB6B"/>
+                <circle cx="60" cy="65" r="4" fill="#6BCB6B"/>
+                <path d="M30 50 Q50 30 70 50" stroke="#6BCB6B" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card-content">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+            <span class="price">{{ item.price }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
